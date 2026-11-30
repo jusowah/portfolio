@@ -268,11 +268,6 @@
     <h3 aria-label="Selected Works"><span class="line" style="--L:0"><span class="split">Selected Works</span></span></h3>
     <div class="list">
       <button class="row" data-src="IMG_1575.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 01</span></span><img class="thumb" src="IMG_1575.jpeg" alt="Project 01" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1576.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 02</span></span><img class="thumb" src="IMG_1576.jpeg" alt="Project 02" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1845.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 03</span></span><img class="thumb" src="IMG_1845.jpeg" alt="Project 03" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1844.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 04</span></span><img class="thumb" src="IMG_1844.jpeg" alt="Project 04" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1843.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 05</span></span><img class="thumb" src="IMG_1843.jpeg" alt="Project 05" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1842.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 06</span></span><img class="thumb" src="IMG_1842.jpeg" alt="Project 06" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
     </div>
   </section>
 </main>
@@ -404,7 +399,7 @@
   function openLightbox(el) {
     var m = $('#imageModal');
     gallery = $$('.row .thumb'); gi = gallery.indexOf(el);
-    m.classList.toggle('single', gi === -1);
+    m.classList.toggle('single', gi === -1 || gallery.length < 2);
     setLightbox(gi === -1 ? el : gallery[gi]);
     m.classList.add('open'); document.body.style.overflow = 'hidden'; pv.classList.remove('on');
   }
@@ -524,6 +519,7 @@
 
 </body>
 </html>
+
 
 
 
