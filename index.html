@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Portfolio | Joshua D. Castillo</title>
+<title>Portfolio | Joshua Castillo</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,15 +175,22 @@
   .modal-caption { position: absolute; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
   .modal.single .prev-btn, .modal.single .next-btn, .modal.single .modal-caption { display: none; }
 
-  /* ---------- Footer ---------- */
+  /* ---------- Footer / Contact ---------- */
   footer { padding: 16vh var(--pad) max(28px, env(safe-area-inset-bottom)); }
-  .mailp { margin-bottom: 7vh; }
-  .mail { display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: 1.05; text-decoration: none; font-size: clamp(1.25rem, 6vw, 6rem); padding-bottom: .08em; background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 .07em no-repeat; transition: background-size var(--t2) var(--ease), color var(--t1) var(--ease); }
-  .mail:hover { background-size: 100% .07em; color: var(--acc); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 22px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
-  .social-links { display: flex; gap: 12px; order: 2; }
-  .social-icon { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; text-decoration: none; color: var(--ink); font-size: 1.2rem; transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease), transform var(--t1) var(--ease); }
-  .social-icon:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .connect-h { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .95; font-size: clamp(2.8rem, 10.5vw, 10.5rem); margin-bottom: clamp(28px, 5vw, 60px); }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; border: 1.5px solid var(--line); border-radius: 999px;
+    font-family: var(--display); font-weight: 500; font-size: clamp(1rem, 1.7vw, 1.4rem); letter-spacing: -.01em; text-decoration: none; color: var(--ink);
+    transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease);
+  }
+  .chip .lead { font-size: 1.1em; }
+  .chip .go { margin-left: 6px; font-size: .8em; opacity: .6; transition: transform var(--t2) var(--ease), opacity var(--t1) var(--ease); }
+  .chip:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .chip:hover .go { transform: translate(3px, -3px); opacity: 1; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(60px, 10vh, 120px); border-top: 1px solid var(--line); padding-top: 22px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .top { font: inherit; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; transition: color var(--t1) var(--ease); }
+  .top:hover { color: var(--acc); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
@@ -197,6 +204,8 @@
     .brand h2 { font-size: .9rem; } .brand p { font-size: .6rem; }
     nav a { font-size: .85rem; } nav, .right { gap: 14px; }
     section { padding-top: 100px; }
+    .chip { width: 100%; padding: 16px 22px; }
+    .chip .go { margin-left: auto; }
     .hero { min-height: calc(100svh - 100px); }
     .modal .prev-btn { left: 6px; } .modal .next-btn { right: 6px; }
   }
@@ -209,7 +218,7 @@
 
 <body>
 
-<div id="loader"><span class="ln">JOSHUA D. CASTILLO</span><span class="num" id="num">0</span></div>
+<div id="loader"><span class="ln">JOSHUA CASTILLO</span><span class="num" id="num">0</span></div>
 <div class="curtain" id="curtain"><b id="curtainTxt"></b></div>
 <div class="cur dot" id="dot"></div>
 <div class="cur ring" id="ring"><span>View</span></div>
@@ -218,7 +227,7 @@
 <header>
   <div class="brand">
     <h2>PORTFOLIO</h2>
-    <p>JOSHUA D. CASTILLO</p>
+    <p>JOSHUA CASTILLO</p>
   </div>
   <div class="right">
     <nav>
@@ -237,7 +246,7 @@
     <div class="hero">
       <figure class="hero-photo" data-view onclick="openLightbox(this.querySelector('.sharp'))">
         <img class="blur" src="IMG_2263.jpeg" alt="" aria-hidden="true">
-        <img class="sharp" src="IMG_2263.jpeg" alt="Joshua D. Castillo">
+        <img class="sharp" src="IMG_2263.jpeg" alt="Joshua Castillo">
       </figure>
       <div class="hero-copy">
         <h1 class="hero-h1" aria-label="Hi, I'm Joshua">
@@ -254,7 +263,7 @@
   <section id="about">
     <h3 aria-label="About Me"><span class="line" style="--L:0"><span class="split">About Me</span></span></h3>
     <div class="about-content">
-      <p class="words">I'm Joshua D. Castillo, an aspiring software developer based in Dasmariñas, Cavite. I graduated Senior High School with Honors from the Philippine Christian University - Dasmariñas under the Science, Technology, Engineering, and Mathematics (STEM) strand.</p>
+      <p class="words">I'm Joshua Castillo, an aspiring software developer based in Dasmariñas, Cavite. I graduated Senior High School with Honors from the Philippine Christian University - Dasmariñas under the Science, Technology, Engineering, and Mathematics (STEM) strand.</p>
       <p class="words">I enjoy turning ideas into working software, and I'm always looking for ways to expand my skillset in software development and coding. Outside of work, I have a deep fascination with astronomy and love keeping up with movies and TV shows.</p>
     </div>
   </section>
@@ -274,13 +283,15 @@
 </main>
 
 <footer>
-  <p class="mailp"><a class="mail" href="mailto:joshua.castillo@cvsu.edu.ph">joshua.castillo@cvsu.edu.ph</a></p>
+  <h2 class="connect-h">Connect with me</h2>
+  <div class="contact">
+    <a class="chip" href="mailto:joshua.castillo@cvsu.edu.ph"><i class="fa-regular fa-envelope lead"></i>joshua.castillo@cvsu.edu.ph<i class="fa-solid fa-arrow-up-right go"></i></a>
+    <a class="chip" href="https://github.com/jusowah" target="_blank" rel="noopener" title="GitHub Profile"><i class="fab fa-github lead"></i>GitHub<i class="fa-solid fa-arrow-up-right go"></i></a>
+    <a class="chip" href="https://instagram.com/jusowah" target="_blank" rel="noopener" title="Instagram Profile"><i class="fab fa-instagram lead"></i>Instagram<i class="fa-solid fa-arrow-up-right go"></i></a>
+  </div>
   <div class="bar">
     <p>&copy; 2026</p>
-    <div class="social-links">
-      <a href="https://github.com/jusowah" target="_blank" rel="noopener" class="social-icon mag" title="GitHub Profile" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
-      <a href="https://instagram.com/jusowah" target="_blank" rel="noopener" class="social-icon mag" title="Instagram Profile" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
-    </div>
+    <button class="top" onclick="scrollTo({ top: 0, behavior: 'smooth' })">Back to top <i class="fa-solid fa-arrow-up"></i></button>
   </div>
 </footer>
 </div>
@@ -518,6 +529,7 @@
 
 </body>
 </html>
+
 
 
 
