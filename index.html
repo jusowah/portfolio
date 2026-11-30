@@ -217,7 +217,7 @@
 
 <header>
   <div class="brand">
-    <h2>MY PORTFOLIO</h2>
+    <h2>PORTFOLIO</h2>
     <p>JOSHUA D. CASTILLO</p>
   </div>
   <div class="right">
@@ -244,7 +244,7 @@
           <span class="line" style="--L:0"><span class="split">Hi, I'm</span></span>
           <span class="line" style="--L:1"><span class="split">Joshua</span></span>
         </h1>
-        <div class="hero-text"><p class="mask"><span class="rise" style="--i:7">This is my portfolio.</span></p></div>
+        <div class="hero-text"><p class="mask"><span class="rise" style="--i:7">Aspiring <strong>software developer</strong> from Dasmariñas, Cavite.</span></p></div>
       </div>
     </div>
     <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -254,21 +254,21 @@
   <section id="about">
     <h3 aria-label="About Me"><span class="line" style="--L:0"><span class="split">About Me</span></span></h3>
     <div class="about-content">
-      <p class="words">I am based in Dasmariñas, Cavite. I graduated Senior High School with Honors from the Philippine Christian University - Dasmariñas under the Science, Technology, Engineering, and Mathematics (STEM) strand.</p>
-      <p class="words">Outside of my academic pursuits, I have a deep fascination with astronomy and love keeping up with movies and TV shows during my downtime. I am consistently looking for ways to expand my skillset, particularly within software development and coding.</p>
+      <p class="words">I'm Joshua D. Castillo, an aspiring software developer based in Dasmariñas, Cavite. I graduated Senior High School with Honors from the Philippine Christian University - Dasmariñas under the Science, Technology, Engineering, and Mathematics (STEM) strand.</p>
+      <p class="words">I enjoy turning ideas into working software, and I'm always looking for ways to expand my skillset in software development and coding. Outside of work, I have a deep fascination with astronomy and love keeping up with movies and TV shows.</p>
     </div>
   </section>
 
 
   <section id="outputs">
-    <h3 aria-label="Academic Outputs"><span class="line" style="--L:0"><span class="split">Projects</span></span></h3>
+    <h3 aria-label="Selected Works"><span class="line" style="--L:0"><span class="split">Selected Works</span></span></h3>
     <div class="list">
-      <button class="row" data-src="IMG_1575.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Quiz 1</span></span><img class="thumb" src="IMG_1575.jpeg" alt="Quiz 1" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1576.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Quiz 2</span></span><img class="thumb" src="IMG_1576.jpeg" alt="Quiz 2" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1845.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Quiz 3</span></span><img class="thumb" src="IMG_1845.jpeg" alt="Quiz 3" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1844.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Lab 1</span></span><img class="thumb" src="IMG_1844.jpeg" alt="Lab 1" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1843.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Lab 2</span></span><img class="thumb" src="IMG_1843.jpeg" alt="Lab 2" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
-      <button class="row" data-src="IMG_1842.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Midterms Exam</span></span><img class="thumb" src="IMG_1842.jpeg" alt="Midterms Exam" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1575.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 01</span></span><img class="thumb" src="IMG_1575.jpeg" alt="Project 01" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1576.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 02</span></span><img class="thumb" src="IMG_1576.jpeg" alt="Project 02" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1845.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 03</span></span><img class="thumb" src="IMG_1845.jpeg" alt="Project 03" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1844.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 04</span></span><img class="thumb" src="IMG_1844.jpeg" alt="Project 04" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1843.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 05</span></span><img class="thumb" src="IMG_1843.jpeg" alt="Project 05" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="row" data-src="IMG_1842.jpeg" onclick="openLightbox(this.querySelector('img'))"><span class="t"><span>Project 06</span></span><img class="thumb" src="IMG_1842.jpeg" alt="Project 06" loading="lazy"><i class="fa-solid fa-arrow-right"></i></button>
     </div>
   </section>
 </main>
@@ -303,7 +303,7 @@
   var smooth = fine && !reduce;
   var current = 'home', busy = false, cur = 0, lastY = 0;
   var mx = innerWidth / 2, my = innerHeight / 2;
-  var labels = { home: 'Home', about: 'About Me', outputs: 'Outputs' };
+  var labels = { home: 'Home', about: 'About Me', outputs: 'Works' };
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   if (fine) root.classList.add('fine');
@@ -348,7 +348,7 @@
   /* ---------- Marquee ---------- */
   var track = $('#track'), mqPos = 0, mqW = 0;
   (function () {
-    var items = ['ITEC50', 'STEM', 'Software Development', 'Astronomy', 'Movies & TV Shows'], h = '';
+    var items = ['Software Development', 'Coding', 'STEM', 'Astronomy', 'Dasmariñas, Cavite'], h = '';
     for (var r = 0; r < 2; r++) items.forEach(function (t) { h += '<span>' + t.replace('&', '&amp;') + '</span>'; });
     track.innerHTML = h + h;
   })();
@@ -518,6 +518,7 @@
 
 </body>
 </html>
+
 
 
 
