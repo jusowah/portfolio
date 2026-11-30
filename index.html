@@ -95,17 +95,33 @@
   .line { display: block; }
 
   /* ---------- Home ---------- */
-  .hero { min-height: calc(100svh - 120px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 70px); align-items: end; padding-bottom: clamp(10px, 3vw, 40px); }
-  .hero-copy { display: flex; flex-direction: column; gap: clamp(18px, 3vw, 40px); }
-  .hero-h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.055em; line-height: .86; font-size: clamp(3.6rem, 12.4vw, 15rem); }
+  .hero { position: relative; min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(10px, 3vw, 40px); }
+  .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(18px, 3vw, 40px); pointer-events: none; }
+  .hero-h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.055em; line-height: .86; font-size: clamp(3.8rem, 15vw, 17rem); }
   .hero-h1 .line { white-space: nowrap; }
-  .hero-photo { position: relative; margin: 0; width: 100%; aspect-ratio: 4/5; max-height: calc(100svh - 150px); border-radius: clamp(18px, 2.2vw, 36px); overflow: hidden; cursor: zoom-in; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; scale: 1.08; transition: scale var(--t3) var(--ease); }
-  .hero-photo:hover img { scale: 1.15; }
+
+  /* Photo: full-height, bleeds off the right edge, edges dissolve into the page.
+     Sharp subject sits in a soft oval; everything outside it is a blurred, dimmed copy (portrait-mode depth).
+     Tweak --fx / --fy (centre of the sharp area) and --fw / --fh (its size) if your face sits elsewhere. */
+  .hero-photo {
+    --fx: 50%; --fy: 40%; --fw: 46%; --fh: 62%; --bgdim: .6;
+    position: absolute; z-index: 1; top: -120px; right: calc(-1 * var(--pad)); height: 100svh; width: min(64vw, 1100px); margin: 0; cursor: zoom-in;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 14%, #000 36%), linear-gradient(to top, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%), linear-gradient(to bottom, transparent 0%, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 14%, #000 36%), linear-gradient(to top, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%), linear-gradient(to bottom, transparent 0%, #000 14%);
+    mask-composite: intersect;
+  }
+  [data-theme="light"] .hero-photo { --bgdim: .96; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; scale: 1.1; }
+  .hero-photo .blur { filter: blur(clamp(14px, 2.2vw, 34px)) brightness(var(--bgdim)) saturate(1.15); }
+  .hero-photo .sharp {
+    -webkit-mask-image: radial-gradient(ellipse var(--fw) var(--fh) at var(--fx) var(--fy), #000 42%, transparent 100%);
+    mask-image: radial-gradient(ellipse var(--fw) var(--fh) at var(--fx) var(--fy), #000 42%, transparent 100%);
+  }
   section.enter .hero-photo { animation: photoIn var(--t3) var(--ease) .5s backwards; }
   section.enter .hero-photo img { animation: settle 2s var(--ease) .5s backwards; }
-  @keyframes photoIn { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes settle { from { scale: 1.5; } to { scale: 1.08; } }
+  @keyframes photoIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes settle { from { scale: 1.45; } to { scale: 1.1; } }
   .hero-text p { font-size: clamp(1.1rem, 2.1vw, 1.5rem); color: color-mix(in srgb, var(--ink) 62%, transparent); max-width: 26ch; }
   .hero-text p strong { color: var(--ink); font-weight: 600; }
 
@@ -171,9 +187,10 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; align-items: start; }
-    .hero-photo { order: -1; aspect-ratio: 5/6; max-height: 64svh; }
-    .hero-h1 { font-size: clamp(3.6rem, 23vw, 13rem); }
+    .hero { min-height: 0; padding-bottom: 0; }
+    .hero-photo { position: relative; order: -1; top: auto; right: auto; width: calc(100% + 2 * var(--pad)); margin: -120px calc(-1 * var(--pad)) 0; height: 74svh; --fy: 36%; --fw: 60%; --fh: 56%; }
+    .hero-copy { margin-top: -17vw; }
+    .hero-h1 { font-size: clamp(3.8rem, 23vw, 13rem); }
   }
   @media (max-width: 560px) {
     header { padding-top: max(16px, env(safe-area-inset-top)); }
@@ -218,6 +235,10 @@
 
   <section id="home" class="active-section">
     <div class="hero">
+      <figure class="hero-photo" data-view onclick="openLightbox(this.querySelector('.sharp'))">
+        <img class="blur" src="IMG_0868.jpeg" alt="" aria-hidden="true">
+        <img class="sharp" src="IMG_0868.jpeg" alt="Joshua D. Castillo">
+      </figure>
       <div class="hero-copy">
         <h1 class="hero-h1" aria-label="Hi, I'm Joshua">
           <span class="line" style="--L:0"><span class="split">Hi, I'm</span></span>
@@ -225,7 +246,6 @@
         </h1>
         <div class="hero-text"><p class="mask"><span class="rise" style="--i:7">Welcome to my academic portfolio for <strong>ITEC50</strong>.</span></p></div>
       </div>
-      <figure class="hero-photo" data-view><img src="IMG_2263.jpeg" alt="Joshua D. Castillo" onclick="openLightbox(this)"></figure>
     </div>
     <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
   </section>
@@ -302,7 +322,7 @@
     });
   });
   var chs = $$('.hero-h1 .ch'), chPos = [];
-  var hp = $('.hero-photo img'), hpx = 0, hpy = 0;
+  var hp = $$('.hero-photo img'), hpx = 0, hpy = 0;
   chs.forEach(function (c) { c._w = 800; c._l = 800; });
 
   /* Lock each hero letter to its heaviest width so weight changes never shift the layout */
@@ -449,7 +469,7 @@
     }
 
     if (current === 'home') {
-      if (fine) { hpx += ((.5 - mx / innerWidth) * 28 - hpx) * kp; hpy += ((.5 - my / innerHeight) * 28 - hpy) * kp; hp.style.translate = hpx.toFixed(1) + 'px ' + hpy.toFixed(1) + 'px'; }
+      if (fine) { hpx += ((.5 - mx / innerWidth) * 28 - hpx) * kp; hpy += ((.5 - my / innerHeight) * 28 - hpy) * kp; hp.forEach(function (im) { im.style.translate = hpx.toFixed(1) + 'px ' + hpy.toFixed(1) + 'px'; }); }
       if (fine && chPos.length) chs.forEach(function (c, i) {
         var d = Math.hypot(mx - chPos[i].x, my - (chPos[i].y - cur));
         var t = 800 - 560 * Math.max(0, 1 - d / 300);
@@ -498,6 +518,7 @@
 
 </body>
 </html>
+
 
 
 
