@@ -180,14 +180,11 @@
   .connect-h { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .95; font-size: clamp(2.8rem, 10.5vw, 10.5rem); margin-bottom: clamp(28px, 5vw, 60px); }
   .contact { display: flex; flex-wrap: wrap; gap: 12px; }
   .chip {
-    display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; border: 1.5px solid var(--line); border-radius: 999px;
-    font-family: var(--display); font-weight: 500; font-size: clamp(1rem, 1.7vw, 1.4rem); letter-spacing: -.01em; text-decoration: none; color: var(--ink);
-    transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease);
+    display: grid; place-items: center; width: clamp(64px, 7.2vw, 96px); aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 50%;
+    font-size: clamp(1.5rem, 2.7vw, 2.3rem); text-decoration: none; color: var(--ink);
+    transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease), transform var(--t1) var(--ease);
   }
-  .chip .lead { font-size: 1.1em; }
-  .chip .go { margin-left: 6px; font-size: .8em; opacity: .6; transition: transform var(--t2) var(--ease), opacity var(--t1) var(--ease); }
   .chip:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
-  .chip:hover .go { transform: translate(3px, -3px); opacity: 1; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(60px, 10vh, 120px); border-top: 1px solid var(--line); padding-top: 22px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
   .top { font: inherit; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; transition: color var(--t1) var(--ease); }
   .top:hover { color: var(--acc); }
@@ -204,8 +201,6 @@
     .brand h2 { font-size: .9rem; } .brand p { font-size: .6rem; }
     nav a { font-size: .85rem; } nav, .right { gap: 14px; }
     section { padding-top: 100px; }
-    .chip { width: 100%; padding: 16px 22px; }
-    .chip .go { margin-left: auto; }
     .hero { min-height: calc(100svh - 100px); }
     .modal .prev-btn { left: 6px; } .modal .next-btn { right: 6px; }
   }
@@ -285,9 +280,9 @@
 <footer>
   <h2 class="connect-h">Connect with me</h2>
   <div class="contact">
-    <a class="chip" href="mailto:joshua.castillo@cvsu.edu.ph"><i class="fa-regular fa-envelope lead"></i>joshua.castillo@cvsu.edu.ph<i class="fa-solid fa-arrow-up-right go"></i></a>
-    <a class="chip" href="https://github.com/jusowah" target="_blank" rel="noopener" title="GitHub Profile"><i class="fab fa-github lead"></i>GitHub<i class="fa-solid fa-arrow-up-right go"></i></a>
-    <a class="chip" href="https://instagram.com/jusowah" target="_blank" rel="noopener" title="Instagram Profile"><i class="fab fa-instagram lead"></i>Instagram<i class="fa-solid fa-arrow-up-right go"></i></a>
+    <a class="chip mag" href="mailto:joshua.castillo@cvsu.edu.ph" title="Email" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+    <a class="chip mag" href="https://github.com/jusowah" target="_blank" rel="noopener" title="GitHub Profile" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+    <a class="chip mag" href="https://instagram.com/jusowah" target="_blank" rel="noopener" title="Instagram Profile" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
   </div>
   <div class="bar">
     <p>&copy; 2026</p>
@@ -359,7 +354,7 @@
   /* ---------- Marquee ---------- */
   var track = $('#track'), mqPos = 0, mqW = 0;
   (function () {
-    var items = ['Software Development', 'Coding', 'STEM', 'Astronomy', 'Dasmariñas, Cavite'], h = '';
+    var items = ['Code. Create. Repeat.', 'Curious by default', 'Eyes on the stars', 'Ideas in motion', 'Built with intent'], h = '';
     for (var r = 0; r < 2; r++) items.forEach(function (t) { h += '<span>' + t.replace('&', '&amp;') + '</span>'; });
     track.innerHTML = h + h;
   })();
@@ -529,6 +524,7 @@
 
 </body>
 </html>
+
 
 
 
